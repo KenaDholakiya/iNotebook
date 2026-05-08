@@ -1,7 +1,11 @@
 const express = require('express');
+var cors = require('cors');
+
 const connectToMongo = require('./db');
 const app = express();
 const PORT = process.env.PORT || 5000;
+
+app.use(cors());
 
 //Available Routes
 app.use(express.json()); // Middleware to parse JSON bodies

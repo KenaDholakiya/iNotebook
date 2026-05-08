@@ -4,7 +4,7 @@ import noteContext from "../context/notes/noteContext";
 const Noteitem = (props) => {
   const context = useContext(noteContext);
   const { deleteNote } = context;
-  const { note } = props;
+  const { note ,updateNote} = props;
   return (
     <div className="col-md-3">
       <div className="card my-3">
@@ -16,10 +16,16 @@ const Noteitem = (props) => {
               onClick={() => {
                 deleteNote(note._id);
               }}
-            >
+            > 
               <i className="fa-regular fa-trash-can mx-2 icon"></i>
             </span>
-            <i className="fa-regular fa-pen-to-square mx-2 icon"></i>
+            <span
+              className="mx-2 icon"
+              onClick={()=>updateNote(note)}
+            >
+              <i className="fa-regular fa-pen-to-square mx-2 icon"></i>
+              </span>
+            
           </div>
           <p className="card-text">{note.description}</p>
         </div>

@@ -1,17 +1,22 @@
-import React,{useContext,useState} from "react";
+import React, { useContext, useState } from "react";
 import noteContext from "../context/notes/noteContext";
 
 const AddNote = () => {
   const context = useContext(noteContext);
-  const {addNote} = context;
-  const [note, setNote] = useState({title: "", description: "", tag: "default"});
-  const handleClick =(e)=>{
+  const { addNote } = context;
+  const [note, setNote] = useState({
+    title: "",
+    description: "",
+    tag: "default",
+  });
+  const handleClick = (e) => {
     e.preventDefault();
     addNote(note.title, note.description, note.tag);
-  }
-  const onChange =(e)=>{
-    setNote({...note, [e.target.name]: e.target.value})
-  }
+    setNote({ title: "", description: "", tag: "" });  
+  };
+  const onChange = (e) => {
+    setNote({ ...note, [e.target.name]: e.target.value });
+  };
   return (
     <div>
       <div className="container my-3">
@@ -28,7 +33,10 @@ const AddNote = () => {
               name="title"
               aria-describedby="emailHelp"
               onChange={onChange}
-            /> 
+              value={note.title}
+              minLength={5}
+              required
+            />
           </div>
           <div className="mb-3">
             <label htmlFor="description" className="form-label">
@@ -40,9 +48,12 @@ const AddNote = () => {
               id="description"
               name="description"
               onChange={onChange}
+              value={note.description}
+              minLength={5}
+              required
             />
           </div>
-          {/* <div className="mb-3">
+          <div className="mb-3">
             <label htmlFor="tag" className="form-label">
               Tag
             </label>
@@ -52,9 +63,18 @@ const AddNote = () => {
               id="tag"
               name="tag"
               onChange={onChange}
+              value={note.tag}
             />
-          </div> */}
-          <button type="submit" className="btn btn-primary" onClick={handleClick}>
+          </div>
+          <button
+            disabled={
+              note.title.length < 5 ||
+              note.description.length < 5
+            }
+            type="submit"
+            className="btn btn-primary"
+            onClick={handleClick}
+          >
             Add Note
           </button>
         </form>
