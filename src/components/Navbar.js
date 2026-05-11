@@ -1,13 +1,17 @@
 import React from "react";
 import {Link,useLocation } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 
 
 const Navbar = () => {
+  let navigate = useNavigate();
+  const handleLogout=()=>{
+    localStorage.removeItem('token');
+    navigate("/login");
+  }
    let location = useLocation();
-  
-
-  return (
+   return (
     <div>
       <nav className="navbar navbar-expand-lg navbar-dark bg-dark">
         <div className="container-fluid">
@@ -38,14 +42,14 @@ const Navbar = () => {
                 </Link>
               </li>
             </ul>
-            <form className="d-flex">
+            {!localStorage.getItem('token') ?<form className="d-flex">
               <Link className="btn btn-primary mx-1" to="/login" role="button">
                 Log in
               </Link>
               <Link className="btn btn-primary mx-1" to="/signup" role="button">
                 Sign up
               </Link>
-            </form>
+            </form> : <button onClick={handleLogout} className="btn btn-primary">LogOut</button>}
           </div>
         </div>
       </nav>

@@ -15,13 +15,16 @@ const Noteitem = (props) => {
               className="mx-2 icon"
               onClick={() => {
                 deleteNote(note._id);
+                props.showAlert("Note Deleted Successfully", "success");
               }}
             > 
               <i className="fa-regular fa-trash-can mx-2 icon"></i>
             </span>
             <span
               className="mx-2 icon"
-              onClick={()=>updateNote(note)}
+              onClick={()=>{updateNote(note);
+
+              }}
             >
               <i className="fa-regular fa-pen-to-square mx-2 icon"></i>
               </span>

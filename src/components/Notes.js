@@ -2,13 +2,21 @@ import React, { useContext, useEffect, useRef, useState } from "react";
 import noteContext from "../context/notes/noteContext";
 import Noteitem from "./Noteitem";
 import AddNote from "./AddNote";
-import NoteState from "../context/notes/NoteState";
+import { useNavigate } from "react-router-dom";
+// import NoteState from "../context/notes/NoteState";
 
-const Notes = () => {
+const Notes = (props) => {
   const context = useContext(noteContext);
+  let navigate = useNavigate();
   const { notes, getNotes, editNote } = context;
   useEffect(() => {
-    getNotes();
+    if(localStorage.getItem('token')){
+      getNotes();
+    }
+    else{
+      navigate("/login");
+    }
+
     // eslint-disable-next-line
   }, []);
   const ref = useRef(null);
@@ -32,6 +40,8 @@ const Notes = () => {
   const handleClick = (e) => {
     editNote(note.id, note.etitle, note.edescription, note.etag);
     refClose.current.click();
+    props.showAlert("Note Updated Successfully", "success");
+
   };
   const onChange = (e) => {
     setNote({ ...note, [e.target.name]: e.target.value });
@@ -39,7 +49,7 @@ const Notes = () => {
 
   return (
     <>
-      <AddNote />
+      <AddNote showAlert={props.showAlert} />
       {/* <!-- Button trigger modal --> */}
       <button
         ref={ref}
@@ -131,7 +141,7 @@ const Notes = () => {
               <button
                 type="button"
                 onClick={handleClick}
-                className="btn bt n-primary"
+                className="btn btn-primary"
                 disabled={note.etitle.length < 5 || note.edescription.length < 5}
               >
                 Update Note
@@ -147,7 +157,7 @@ const Notes = () => {
         </div>
         {notes.map((note) => {
           return (
-            <Noteitem key={note._id} updateNote={updateNote} note={note} />
+            <Noteitem key={note._id} updateNote={updateNote} showAlert={props.showAlert} note={note} />
           );
         })}
       </div>
